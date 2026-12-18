@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <meta name="description" content="Generate a strong password locally in your browser with AnisSecurity HashPass.">
+    <title>HashPass — AnisSecurity</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #101812;
+        color: #edf5ed;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --muted: #9bad9e;
+        --green: #b7f36b;
+        --panel: #18231b;
+        --line: #304033;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px 18px;
+        background:
+          radial-gradient(ellipse at 50% 0%, #233425 0, transparent 48%),
+          #101812;
+      }
+
+      main { width: min(100%, 560px); }
+
+      .brand {
+        margin-bottom: 24px;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .card {
+        padding: clamp(24px, 6vw, 40px);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: color-mix(in srgb, var(--panel) 94%, transparent);
+        box-shadow: 0 24px 80px #0005;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 7vw, 42px);
+        letter-spacing: -.045em;
+      }
+
+      .intro {
+        margin: 10px 0 28px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      label, legend { font-size: 14px; font-weight: 650; }
+
+      .length-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      output {
+        color: var(--green);
+        font-variant-numeric: tabular-nums;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--green);
+        cursor: pointer;
+      }
+
+      fieldset {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 26px 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      legend { padding: 0 7px; }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #d7e3d8;
+        font-size: 14px;
+        font-weight: 450;
+        cursor: pointer;
+      }
+
+      .option input { accent-color: var(--green); }
+
+      .result-label { display: block; margin-bottom: 10px; }
+
+      .result-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      #password {
+        min-width: 0;
+        flex: 1;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        outline: none;
+        background: #0e1510;
+        color: var(--green);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 15px;
+      }
+
+      #password:focus { border-color: var(--green); }
+
+      button {
+        min-height: 48px;
+        padding: 0 17px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--green);
+        color: #15200f;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      button:hover { background: #c9ff88; }
+      button:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .actions { display: flex; gap: 10px; margin-top: 14px; }
+      .actions button { flex: 1; }
+      .actions .secondary { border: 1px solid var(--line); background: transparent; color: #edf5ed; }
+      .actions .secondary:hover { background: #243126; }
+
+      #status {
+        min-height: 21px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      @media (max-width: 420px) {
+        .result-row { flex-direction: column; }
+        .result-row button { width: 100%; }
+        fieldset { gap: 13px 8px; padding: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">AnisSecurity</div>
+      <section class="card" aria-labelledby="title">
+        <h1 id="title">HashPass</h1>
+        <p class="intro">Create a strong password right here in your browser. Nothing is sent or saved.</p>
+
+        <div class="length-row">
+          <label for="length">Password length</label>
+          <output id="length-value" for="length">20</output>
+        </div>
+        <input id="length" type="range" min="8" max="64" value="20">
+
+        <fieldset>
+          <legend>Include characters</legend>
+          <label class="option"><input type="checkbox" name="lowercase" checked> Lowercase</label>
+          <label class="option"><input type="checkbox" name="uppercase" checked> Uppercase</label>
+          <label class="option"><input type="checkbox" name="numbers" checked> Numbers</label>
+          <label class="option"><input type="checkbox" name="symbols" checked> Symbols</label>
+        </fieldset>
+
+        <label class="result-label" for="password">Your password</label>
+        <div class="result-row">
+          <input id="password" type="text" readonly autocomplete="off" spellcheck="false" aria-label="Generated password">
+          <button id="copy" type="button">Copy</button>
+        </div>
+        <div class="actions">
+          <button id="generate" type="button">Generate password</button>
+          <button id="clear" class="secondary" type="button">Clear</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+      <footer>
+        Generated locally using your browser's cryptographic random number generator.<br>
+        &copy; 2026 AnisSecurity
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      const groups = {
+        lowercase: "abcdefghijklmnopqrstuvwxyz",
+        uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        numbers: "0123456789",
+        symbols: "!@#$%^&*()-_=+[]{}:,.?"
+      };
+
+      const lengthInput = document.querySelector("#length");
+      const lengthValue = document.querySelector("#length-value");
+      const passwordInput = document.querySelector("#password");
+      const status = document.querySelector("#status");
+
+      function randomInt(max) {
+        const range = 0x100000000;
+        const limit = Math.floor(range / max) * max;
+        const value = new Uint32Array(1);
+        do {
+          crypto.getRandomValues(value);
+        } while (value[0] >= limit);
+        return value[0] % max;
+      }
+
+      function shuffle(items) {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = randomInt(i + 1);
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        return items;
+      }
+
+      function generatePassword() {
+        const selected = Object.entries(groups)
+          .filter(([name]) => document.querySelector(`[name="${name}"]`).checked)
+          .map(([, chars]) => chars);
+        const length = Number(lengthInput.value);
+
+        if (selected.length === 0) {
+          status.textContent = "Select at least one character type.";
+          return;
+        }
+        if (length < selected.length) {
+          status.textContent = "Choose a longer password for the selected character types.";
+          return;
+        }
+        if (!globalThis.crypto?.getRandomValues) {
+          status.textContent = "A secure random generator is unavailable in this browser.";
+          return;
+        }
+
+        const alphabet = selected.join("");
+        const chars = selected.map((set) => set[randomInt(set.length)]);
+        while (chars.length < length) {
+          chars.push(alphabet[randomInt(alphabet.length)]);
+        }
+
+        passwordInput.value = shuffle(chars).join("");
+        status.textContent = "Password generated on this device.";
+      }
+
+      lengthInput.addEventListener("input", () => {
+        lengthValue.value = lengthInput.value;
+      });
+      document.querySelector("#generate").addEventListener("click", generatePassword);
+      document.querySelector("#clear").addEventListener("click", () => {
+        passwordInput.value = "";
+        status.textContent = "Password cleared.";
+      });
+      document.querySelector("#copy").addEventListener("click", async () => {
+        if (!passwordInput.value) {
+          status.textContent = "Generate a password first.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(passwordInput.value);
+          status.textContent = "Password copied to clipboard.";
+        } catch (error) {
+          status.textContent = "Clipboard access failed. Select and copy the password manually.";
+        }
+      });
+
+      generatePassword();
+    </script>
+  </body>
+</html>
