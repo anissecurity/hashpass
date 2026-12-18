@@ -29,14 +29,32 @@
         place-items: center;
         padding: 32px 18px;
         background:
-          radial-gradient(ellipse at 50% 0%, #233425 0, transparent 48%),
+          radial-gradient(ellipse at 50% 8%, #30452e 0, transparent 44%),
+          radial-gradient(ellipse at 10% 85%, #1a2c20 0, transparent 32%),
           #101812;
       }
 
-      main { width: min(100%, 560px); }
+      body::before {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        background-image:
+          linear-gradient(#ffffff08 1px, transparent 1px),
+          linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+        background-size: 56px 56px;
+        content: "";
+        mask-image: radial-gradient(ellipse at center, #000 0, transparent 78%);
+        pointer-events: none;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 600px);
+      }
 
       .brand {
-        margin-bottom: 24px;
+        margin-bottom: 5px;
         color: var(--green);
         font-size: 13px;
         font-weight: 750;
@@ -45,18 +63,150 @@
         text-transform: uppercase;
       }
 
+      .scene {
+        position: relative;
+        height: 190px;
+        margin-bottom: -10px;
+        overflow: hidden;
+        perspective: 850px;
+      }
+
+      .scene::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 210px;
+        height: 125px;
+        border-radius: 50%;
+        background: #8be95b24;
+        content: "";
+        filter: blur(35px);
+        transform: translate(-50%, -50%);
+      }
+
+      .orb {
+        position: absolute;
+        top: 48%;
+        left: 50%;
+        width: 92px;
+        height: 92px;
+        transform-style: preserve-3d;
+        animation: hover-orb 5s ease-in-out infinite;
+      }
+
+      .orb-core {
+        position: absolute;
+        inset: 7px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #d5ff9b99;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 32% 24%, #f5ffd8 0, #b7f36b 9%, #65a94a 28%, #25402c 60%, #142018 78%);
+        box-shadow: inset -12px -14px 20px #071009aa, inset 5px 5px 12px #f4ffd366, 0 0 35px #8be95b55;
+        transform: translateZ(20px);
+      }
+
+      .orb-core::after {
+        position: absolute;
+        inset: 13px;
+        border: 1px solid #e8ffd14a;
+        border-radius: 50%;
+        content: "";
+        transform: translateZ(12px);
+      }
+
+      .orb-mark {
+        color: #f3ffda;
+        font-size: 22px;
+        font-weight: 800;
+        text-shadow: 0 2px 14px #f3ffda99;
+        transform: translateZ(24px);
+      }
+
+      .orbit {
+        position: absolute;
+        inset: -14px;
+        border: 1px solid #b7f36b9c;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #b7f36b26;
+        transform-style: preserve-3d;
+      }
+
+      .orbit::after {
+        position: absolute;
+        top: 50%;
+        left: -5px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid #101812;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 14px var(--green);
+        content: "";
+      }
+
+      .orbit-one {
+        transform: rotateX(66deg) rotateZ(-20deg);
+        animation: orbit-one 12s linear infinite;
+      }
+
+      .orbit-two {
+        inset: -23px;
+        border-color: #b7f36b55;
+        transform: rotateY(67deg) rotateX(18deg);
+        animation: orbit-two 16s linear infinite;
+      }
+
+      .scene-caption {
+        position: absolute;
+        right: 0;
+        bottom: 14px;
+        left: 0;
+        color: #9bad9e99;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .24em;
+        text-align: center;
+      }
+
+      @keyframes hover-orb {
+        0%, 100% { transform: translate3d(-50%, -50%, 0) rotateY(-8deg) translateY(3px); }
+        50% { transform: translate3d(-50%, -50%, 0) rotateY(8deg) translateY(-8px); }
+      }
+
+      @keyframes orbit-one {
+        from { transform: rotateX(66deg) rotateZ(-20deg); }
+        to { transform: rotateX(66deg) rotateZ(340deg); }
+      }
+
+      @keyframes orbit-two {
+        from { transform: rotateY(67deg) rotateX(18deg) rotateZ(0deg); }
+        to { transform: rotateY(67deg) rotateX(18deg) rotateZ(360deg); }
+      }
+
       .card {
+        position: relative;
         padding: clamp(24px, 6vw, 40px);
         border: 1px solid var(--line);
         border-radius: 22px;
         background: color-mix(in srgb, var(--panel) 94%, transparent);
         box-shadow: 0 24px 80px #0005;
+        transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transform-style: preserve-3d;
+        transition: transform 180ms ease, box-shadow 240ms ease, border-color 240ms ease;
+      }
+
+      .card:hover {
+        border-color: #52674d;
+        box-shadow: 0 32px 90px #0007, 0 0 34px #b7f36b0d;
       }
 
       h1 {
         margin: 0;
         font-size: clamp(30px, 7vw, 42px);
         letter-spacing: -.045em;
+        text-shadow: 0 0 24px #b7f36b20;
       }
 
       .intro {
@@ -142,13 +292,15 @@
         font-size: 14px;
         font-weight: 750;
         cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
       }
 
-      button:hover { background: #c9ff88; }
+      button:hover { background: #c9ff88; box-shadow: 0 5px 18px #b7f36b30; transform: translateY(-2px); }
+      button:active { transform: translateY(0) scale(.98); }
       button:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
       .actions { display: flex; gap: 10px; margin-top: 14px; }
       .actions button { flex: 1; }
-      .actions .secondary { border: 1px solid var(--line); background: transparent; color: #edf5ed; }
+      .actions .secondary { border: 1px solid var(--line); background: transparent; color: #edf5ed; box-shadow: none; }
       .actions .secondary:hover { background: #243126; }
 
       #status {
@@ -156,6 +308,7 @@
         margin: 12px 0 0;
         color: var(--muted);
         font-size: 13px;
+        transition: color 180ms ease;
       }
 
       footer {
@@ -170,12 +323,30 @@
         .result-row { flex-direction: column; }
         .result-row button { width: 100%; }
         fieldset { gap: 13px 8px; padding: 15px; }
+        .scene { height: 170px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
       }
     </style>
   </head>
   <body>
     <main>
       <div class="brand">AnisSecurity</div>
+      <div class="scene" aria-hidden="true">
+        <div class="orb">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orb-core"><span class="orb-mark">H</span></div>
+        </div>
+        <div class="scene-caption">LOCAL GENERATION · ZERO TRACKING</div>
+      </div>
       <section class="card" aria-labelledby="title">
         <h1 id="title">HashPass</h1>
         <p class="intro">Create a strong password right here in your browser. Nothing is sent or saved.</p>
@@ -225,6 +396,7 @@
       const lengthValue = document.querySelector("#length-value");
       const passwordInput = document.querySelector("#password");
       const status = document.querySelector("#status");
+      const card = document.querySelector(".card");
 
       function randomInt(max) {
         const range = 0x100000000;
@@ -293,6 +465,21 @@
           status.textContent = "Clipboard access failed. Select and copy the password manually.";
         }
       });
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        card.addEventListener("pointermove", (event) => {
+          if (event.pointerType !== "mouse") return;
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          card.style.setProperty("--tilt-x", `${-y * 3}deg`);
+          card.style.setProperty("--tilt-y", `${x * 3}deg`);
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        });
+      }
 
       generatePassword();
     </script>
